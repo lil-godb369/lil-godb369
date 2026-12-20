@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="850" height="266" viewBox="0 0 850 266" fill="none" role="img">
+  <defs>
+    <radialGradient id="glow-dark" cx="14%" cy="18%" r="65%">
+      <stop offset="0%" stop-color="#FF5A3E" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#140A08" stop-opacity="0"/>
+    </radialGradient>
+    
+  </defs>
+  <rect x="0.75" y="0.75" width="848.5" height="264.5" rx="14" fill="#140A08" stroke="#2E1A1C" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="848.5" height="264.5" rx="14" fill="url(#glow-dark)"/>
+  
+  <g font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5">
+    <circle cx="24" cy="24" r="4" fill="#FF5A3E"/>
+    <circle cx="38" cy="24" r="4" fill="#9A1E16"/>
+    <circle cx="52" cy="24" r="4" fill="#5A2212"/>
+    <text x="68" y="28.5" fill="#FF5A3E" font-weight="700">$</text>
+    <text x="80" y="28.5" fill="#F5E6DC" font-weight="600">ls projects/</text>
+    <text x="828" y="28.5" fill="#A98F8B" font-size="11.5" text-anchor="end">4 featured</text>
+    <line x1="18" y1="42" x2="832" y2="42" stroke="#2E1A1C" stroke-width="1"/>
+  </g>
+    <g>
+      <rect x="22.0" y="58" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
+      <rect x="22.0" y="72" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <text x="36.0" y="83" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">Mini_SOC</text>
+      <text x="404.0" y="82" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
+      <text x="36.0" y="100" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">AI-assisted security monitoring platform for SMBs</text>
+      <text x="36.0" y="114" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">with ML anomaly detection, MITRE rules &amp; honeypot.</text>
+      <rect x="36.0" y="124" width="58.8" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="65.4" y="136.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">FastAPI</text><rect x="100.8" y="124" width="26.8" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="114.2" y="136.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">ML</text><rect x="133.6" y="124" width="52.4" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="159.8" y="136.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">Docker</text>
+      <circle cx="342.0" cy="133" r="4" fill="#3776AB"/>
+      <text x="351.0" y="137" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#A98F8B">Python</text>
+    </g>
+    <g>
+      <rect x="432.0" y="58" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
+      <rect x="432.0" y="72" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <text x="446.0" y="83" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">face-guard</text>
+      <text x="814.0" y="82" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
+      <text x="446.0" y="100" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">Windows auto-lock via face recognition using YuNet +</text>
+      <text x="446.0" y="114" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">SFace, DPAPI encryption &amp; Telegram control.</text>
+      <rect x="446.0" y="124" width="46.0" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="469.0" y="136.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">YuNet</text><rect x="498.0" y="124" width="46.0" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="521.0" y="136.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">SFace</text><rect x="550.0" y="124" width="46.0" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="573.0" y="136.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">DPAPI</text>
+      <circle cx="752.0" cy="133" r="4" fill="#3776AB"/>
+      <text x="761.0" y="137" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#A98F8B">Python</text>
+    </g>
+    <g>
+      <rect x="22.0" y="164" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
+      <rect x="22.0" y="178" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <text x="36.0" y="189" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">SEO-TOOL</text>
+      <text x="404.0" y="188" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
+      <text x="36.0" y="206" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">SEO &amp; Core Web Vitals audit platform with concurrent</text>
+      <text x="36.0" y="220" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">broken-link scanner and on-page scoring.</text>
+      <rect x="36.0" y="230" width="58.8" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="65.4" y="242.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">Next.js</text><rect x="100.8" y="230" width="78.0" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="139.8" y="242.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">TypeScript</text><rect x="184.8" y="230" width="33.2" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="201.4" y="242.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">CWV</text>
+      <circle cx="342.0" cy="239" r="4" fill="#3178C6"/>
+      <text x="351.0" y="243" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#A98F8B">TypeScript</text>
+    </g>
+    <g>
+      <rect x="432.0" y="164" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
+      <rect x="432.0" y="178" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <text x="446.0" y="189" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">ProjectTracker</text>
+      <text x="814.0" y="188" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
+      <text x="446.0" y="206" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">Desktop project manager with RBAC permissions, audit</text>
+      <text x="446.0" y="220" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">logging &amp; Eisenhower/timeline dashboards.</text>
+      <rect x="446.0" y="230" width="97.2" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="494.6" y="242.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">CustomTkinter</text><rect x="549.2" y="230" width="52.4" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="575.4" y="242.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">SQLite</text><rect x="607.6" y="230" width="39.6" height="18" rx="5" fill="#1F100E" stroke="#3C201E" stroke-width="0.9"/><text x="627.4" y="242.5" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="9.5" font-weight="600" fill="#E2BEB4" text-anchor="middle">RBAC</text>
+      <circle cx="752.0" cy="239" r="4" fill="#3776AB"/>
+      <text x="761.0" y="243" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10" fill="#A98F8B">Python</text>
+    </g>
+</svg>

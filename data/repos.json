@@ -1,0 +1,211 @@
+[
+  {
+    "name": "Website_Tefal",
+    "description": null,
+    "language": "Python",
+    "languages": {
+      "Python": 392449,
+      "CSS": 308608,
+      "TypeScript": 262520,
+      "HTML": 210495,
+      "JavaScript": 189428,
+      "Shell": 22882,
+      "PLpgSQL": 18013
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [],
+    "url": "https://github.com/lil-godb369/Website_Tefal",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-11-25T08:52:13Z",
+    "pushed_at": "2026-11-25T08:59:03Z"
+  },
+  {
+    "name": "MMH_Nhom11_Detai11",
+    "description": "“Cài đặt và mô phỏng giao thức trao đổi khóa Diffie-Hellman và tấn công MITM – Nhóm 11”",
+    "language": "Python",
+    "languages": {
+      "Python": 62388
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [],
+    "url": "https://github.com/lil-godb369/MMH_Nhom11_Detai11",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-10-27T12:14:15Z",
+    "pushed_at": "2026-11-27T11:47:20Z"
+  },
+  {
+    "name": "Web_TKB",
+    "description": null,
+    "language": "JavaScript",
+    "languages": {
+      "JavaScript": 29137,
+      "CSS": 8652,
+      "HTML": 4840,
+      "Python": 3533
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [],
+    "url": "https://github.com/lil-godb369/Web_TKB",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-11-24T10:56:11Z",
+    "pushed_at": "2026-11-24T12:07:03Z"
+  },
+  {
+    "name": "AI_Gob",
+    "description": null,
+    "language": "Batchfile",
+    "languages": {
+      "Batchfile": 622
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [],
+    "url": "https://github.com/lil-godb369/AI_Gob",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-11-21T13:07:00Z",
+    "pushed_at": "2026-11-21T13:09:36Z"
+  },
+  {
+    "name": "Detai07_TranNgocDangKhoa_XDHTM",
+    "description": "Trien khai ha tang mang doanh nghiep hon hop: Cisco (VLAN, OSPF, HSRP, ACL), Windows Server (AD DS, DNS, DHCP, GPO), Ubuntu (Docker, Gitea, Registry, Nginx HTTPS)",
+    "language": null,
+    "languages": {},
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [],
+    "url": "https://github.com/lil-godb369/Detai07_TranNgocDangKhoa_XDHTM",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-11-15T05:02:57Z",
+    "pushed_at": "2026-11-17T14:31:28Z"
+  },
+  {
+    "name": "ProjectTracker",
+    "description": "Desktop project management app with role-based access control (admin/leader/member), audit logging and Eisenhower/timeline dashboards. Python + CustomTkinter + SQLite.",
+    "language": "Python",
+    "languages": {
+      "Python": 186358
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [
+      "audit-log",
+      "customtkinter",
+      "desktop-app",
+      "matplotlib",
+      "pandas",
+      "python",
+      "rbac",
+      "sqlite"
+    ],
+    "url": "https://github.com/lil-godb369/ProjectTracker",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-04-15T04:15:04Z",
+    "pushed_at": "2026-11-09T06:31:25Z"
+  },
+  {
+    "name": "Mini_SOC",
+    "description": "Mini-SOC - AI-assisted security monitoring and defense platform for SMBs: endpoint agent, MITRE ATT&CK detection rules, ML network anomaly detection, ransomware behavior detection, honeypot. Python/FastAPI + Docker.",
+    "language": "Python",
+    "languages": {
+      "Python": 344370,
+      "JavaScript": 22609,
+      "HTML": 6901,
+      "Dockerfile": 555
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [
+      "blue-team",
+      "cybersecurity",
+      "detection-engineering",
+      "docker",
+      "endpoint-security",
+      "fastapi",
+      "honeypot",
+      "incident-response",
+      "machine-learning",
+      "mitre-attack",
+      "python",
+      "siem",
+      "soc",
+      "threat-detection"
+    ],
+    "url": "https://github.com/lil-godb369/Mini_SOC",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-08-05T15:10:11Z",
+    "pushed_at": "2026-12-03T10:55:30Z"
+  },
+  {
+    "name": "SEO-TOOL",
+    "description": "Website SEO and Core Web Vitals audit platform - concurrent broken-link scanner, robots.txt/sitemap checks, on-page scoring. Next.js + TypeScript.",
+    "language": "TypeScript",
+    "languages": {
+      "TypeScript": 136621,
+      "CSS": 1194,
+      "JavaScript": 559
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [
+      "cheerio",
+      "core-web-vitals",
+      "nextjs",
+      "pagespeed-insights",
+      "seo",
+      "typescript",
+      "web-audit"
+    ],
+    "url": "https://github.com/lil-godb369/SEO-TOOL",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-06-11T14:38:52Z",
+    "pushed_at": "2026-11-09T06:32:07Z"
+  },
+  {
+    "name": "face-guard",
+    "description": "Windows auto-lock by face recognition - YuNet + SFace, DPAPI-encrypted templates, liveness anti-spoofing, Telegram remote control.",
+    "language": "Python",
+    "languages": {
+      "Python": 49023,
+      "Batchfile": 1142,
+      "VBScript": 461
+    },
+    "stars": 0,
+    "forks": 0,
+    "issues": 0,
+    "topics": [
+      "dpapi",
+      "endpoint-security",
+      "face-recognition",
+      "liveness-detection",
+      "opencv",
+      "privacy",
+      "python",
+      "telegram-bot",
+      "windows"
+    ],
+    "url": "https://github.com/lil-godb369/face-guard",
+    "homepage": null,
+    "fork": false,
+    "created_at": "2026-06-13T07:29:54Z",
+    "pushed_at": "2026-06-13T16:20:30Z"
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "name": "github-profile-readme",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal & pixel-mosaic SVG cards generator for GitHub Profile README (Light/Dark)",
+  "scripts": {
+    "fetch": "node --experimental-strip-types fetch.ts",
+    "render": "node render.mjs",
+    "build": "node --experimental-strip-types fetch.ts && node render.mjs",
+    "preview": "node preview.mjs"
+  }
+}
