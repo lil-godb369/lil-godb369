@@ -6,6 +6,40 @@
     </radialGradient>
     
   </defs>
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes wave {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes barRise {
+      from { transform: scaleY(0.15); opacity: 0.4; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes scan {
+      0%, 100% { opacity: 0.35; }
+      45% { opacity: 1; }
+      70% { opacity: 0.65; }
+    }
+    @keyframes streakGlow {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    .cursor { animation: cursorBlink 1.1s steps(1) infinite; }
+    .streak { animation: streakGlow 2.4s ease-in-out infinite; }
+    
+  </style>
   <rect x="0.75" y="0.75" width="848.5" height="264.5" rx="14" fill="#140A08" stroke="#2E1A1C" stroke-width="1.5"/>
   <rect x="0.75" y="0.75" width="848.5" height="264.5" rx="14" fill="url(#glow-dark)"/>
   
@@ -20,7 +54,7 @@
   </g>
     <g>
       <rect x="22.0" y="58" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
-      <rect x="22.0" y="72" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <rect x="22.0" y="72" width="3" height="16" rx="1.5" fill="#FF5A3E" style="animation: pulse 2.6s ease-in-out 0.00s infinite;"/>
       <text x="36.0" y="83" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">Mini_SOC</text>
       <text x="404.0" y="82" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
       <text x="36.0" y="100" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">AI-assisted security monitoring platform for SMBs</text>
@@ -31,7 +65,7 @@
     </g>
     <g>
       <rect x="432.0" y="58" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
-      <rect x="432.0" y="72" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <rect x="432.0" y="72" width="3" height="16" rx="1.5" fill="#FF5A3E" style="animation: pulse 2.6s ease-in-out 0.45s infinite;"/>
       <text x="446.0" y="83" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">face-guard</text>
       <text x="814.0" y="82" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
       <text x="446.0" y="100" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">Windows auto-lock via face recognition using YuNet +</text>
@@ -42,7 +76,7 @@
     </g>
     <g>
       <rect x="22.0" y="164" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
-      <rect x="22.0" y="178" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <rect x="22.0" y="178" width="3" height="16" rx="1.5" fill="#FF5A3E" style="animation: pulse 2.6s ease-in-out 0.90s infinite;"/>
       <text x="36.0" y="189" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">SEO-TOOL</text>
       <text x="404.0" y="188" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
       <text x="36.0" y="206" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">SEO &amp; Core Web Vitals audit platform with concurrent</text>
@@ -53,7 +87,7 @@
     </g>
     <g>
       <rect x="432.0" y="164" width="396.0" height="92" rx="10" fill="#1C0E0B" stroke="#4A2624" stroke-width="1"/>
-      <rect x="432.0" y="178" width="3" height="16" rx="1.5" fill="#FF5A3E"/>
+      <rect x="432.0" y="178" width="3" height="16" rx="1.5" fill="#FF5A3E" style="animation: pulse 2.6s ease-in-out 1.35s infinite;"/>
       <text x="446.0" y="189" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="13" font-weight="700" fill="#F5E6DC">ProjectTracker</text>
       <text x="814.0" y="188" font-family="'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="10.5" fill="#A98F8B" text-anchor="end">★ 0</text>
       <text x="446.0" y="206" font-family="'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="11.2" fill="#A98F8B">Desktop project manager with RBAC permissions, audit</text>
