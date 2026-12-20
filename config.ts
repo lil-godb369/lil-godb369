@@ -52,7 +52,7 @@ export const CONFIG = {
 
   /** Avatar file used for the pixel/mosaic portrait (downloaded automatically by fetch.ts) */
   avatarPath: 'data/avatar.jpg',
-  avatarGridSize: 22,
+  avatarGridSize: 36,
 
   /**
    * Light / Dark palettes matching the video (warm cream + crimson-orange / deep obsidian + glowing red-orange).

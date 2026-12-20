@@ -155,7 +155,7 @@ function loadAvatarGrid() {
   return { size, grid };
 }
 
-function svgShell(width, height, t, mode, body, defsExtra = '') {
+function svgShell(width, height, t, mode, body, defsExtra = '', styleExtra = '') {
   const glowOpacity = mode === 'dark' ? '0.28' : '0.12';
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" fill="none" role="img">
   <defs>
@@ -165,6 +165,40 @@ function svgShell(width, height, t, mode, body, defsExtra = '') {
     </radialGradient>
     ${defsExtra}
   </defs>
+  <style>
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+    @keyframes cursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    @keyframes wave {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+    @keyframes barRise {
+      from { transform: scaleY(0.15); opacity: 0.4; }
+      to { transform: scaleY(1); opacity: 1; }
+    }
+    @keyframes scan {
+      0%, 100% { opacity: 0.35; }
+      45% { opacity: 1; }
+      70% { opacity: 0.65; }
+    }
+    @keyframes streakGlow {
+      0%, 100% { stroke-opacity: 1; }
+      50% { stroke-opacity: 0.35; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    .cursor { animation: cursorBlink 1.1s steps(1) infinite; }
+    .streak { animation: streakGlow 2.4s ease-in-out infinite; }
+    ${styleExtra}
+  </style>
   <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="14" fill="${t.card}" stroke="${t.border}" stroke-width="1.5"/>
   <rect x="0.75" y="0.75" width="${width - 1.5}" height="${height - 1.5}" rx="14" fill="url(#glow-${mode})"/>
   ${body}
@@ -185,26 +219,56 @@ function terminalHeader(cmd, rightText, width, t) {
   </g>`;
 }
 
+function hexToRgb(hex) {
+  const h = hex.replace('#', '');
+  return [
+    parseInt(h.slice(0, 2), 16),
+    parseInt(h.slice(2, 4), 16),
+    parseInt(h.slice(4, 6), 16),
+  ];
+}
+
+function rgbToHex(r, g, b) {
+  return '#' + [r, g, b].map((v) => Math.max(0, Math.min(255, Math.round(v))).toString(16).padStart(2, '0')).join('');
+}
+
+function buildRamp(stops, count) {
+  if (count <= stops.length) return stops.slice(0, count);
+  const out = [];
+  for (let i = 0; i < count; i++) {
+    const pos = (i / (count - 1)) * (stops.length - 1);
+    const idx = Math.floor(pos);
+    const frac = pos - idx;
+    const a = hexToRgb(stops[idx]);
+    const b = hexToRgb(stops[Math.min(stops.length - 1, idx + 1)]);
+    out.push(rgbToHex(a[0] + (b[0] - a[0]) * frac, a[1] + (b[1] - a[1]) * frac, a[2] + (b[2] - a[2]) * frac));
+  }
+  return out;
+}
+
 function renderHero(t, mode, data, avatarGrid) {
   const W = 850;
   const H = 228;
 
   // Avatar pixel mosaic on the left
   const gridN = avatarGrid.size;
-  const cell = 6.5;
-  const gap = 1.2;
+  const targetBox = 168;
+  const gap = gridN >= 30 ? 0.65 : 1.2;
+  const cell = (targetBox - (gridN - 1) * gap) / gridN;
   const mosaicSize = gridN * cell + (gridN - 1) * gap;
   const mx = 28;
-  const my = 32;
+  const my = 30;
+  const levels = avatarGrid.levels || t.squares.length;
+  const ramp = buildRamp(t.squares, levels);
 
   let mosaicRects = '';
   for (let y = 0; y < gridN; y++) {
     for (let x = 0; x < gridN; x++) {
-      const lvl = avatarGrid.grid[y][x];
-      const rx = (mx + x * (cell + gap)).toFixed(1);
-      const ry = (my + y * (cell + gap)).toFixed(1);
-      const opacity = lvl === 0 ? (mode === 'dark' ? '0.65' : '0.85') : '1';
-      mosaicRects += `<rect x="${rx}" y="${ry}" width="${cell}" height="${cell}" rx="1.4" fill="${t.squares[lvl]}" fill-opacity="${opacity}"/>`;
+      const lvl = Math.min(levels - 1, Math.max(0, avatarGrid.grid[y][x]));
+      const rx = (mx + x * (cell + gap)).toFixed(2);
+      const ry = (my + y * (cell + gap)).toFixed(2);
+      const opacity = lvl === 0 ? (mode === 'dark' ? '0.6' : '0.85') : '1';
+      mosaicRects += `<rect x="${rx}" y="${ry}" width="${cell.toFixed(2)}" height="${cell.toFixed(2)}" rx="${gridN >= 30 ? '0.9' : '1.4'}" fill="${ramp[lvl]}" fill-opacity="${opacity}"/>`;
     }
   }
 
@@ -237,7 +301,8 @@ function renderHero(t, mode, data, avatarGrid) {
           const x = (nameStartX + (colOffset + c) * (pCell + pGap)).toFixed(1);
           const y = (nameTop + r * (pCell + pGap)).toFixed(1);
           const lvl = r <= 2 ? 4 : r <= 4 ? 3 : hashSeed(colOffset + c, r) > 0.35 ? 4 : 3;
-          nameRects += `<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="2" fill="${t.squares[lvl]}"/>`;
+          const delay = ((colOffset + c) * 0.08).toFixed(2);
+          nameRects += `<rect x="${x}" y="${y}" width="${pCell}" height="${pCell}" rx="2" fill="${t.squares[lvl]}" style="animation: wave 3.6s ease-in-out ${delay}s infinite;"/>`;
         }
       }
     }
@@ -251,7 +316,7 @@ function renderHero(t, mode, data, avatarGrid) {
   <g font-family="${MONO}" font-size="11.5" fill="${t.textMuted}">
     <text x="${nameStartX}" y="38">~/github/<tspan fill="${t.accent}" font-weight="700">${esc(CONFIG.username)}</tspan>  <tspan fill="${t.textDim}">— profile.readme</tspan></text>
     <rect x="${W - 118}" y="22" width="90" height="22" rx="11" fill="${t.chipBg}" stroke="${t.chipBorder}" stroke-width="1"/>
-    <circle cx="${W - 103}" cy="33" r="3.5" fill="${t.accent}"/>
+    <circle cx="${W - 103}" cy="33" r="3.5" fill="${t.accent}" class="pulse"/>
     <text x="${W - 94}" y="37" fill="${t.chipText}" font-size="10.5" font-weight="600">ONLINE</text>
   </g>
   <rect x="${mx - 8}" y="${my - 8}" width="${mosaicSize + 16}" height="${mosaicSize + 16}" rx="12" fill="${t.cardAlt}" stroke="${t.borderStrong}" stroke-width="1.2"/>
@@ -260,11 +325,7 @@ function renderHero(t, mode, data, avatarGrid) {
   <text x="${nameStartX}" y="${metaY}" font-family="${SANS}" font-size="15" font-weight="500" fill="${t.text}">${esc(CONFIG.subtitle)}</text>
   <g font-family="${MONO}" font-size="12" fill="${t.textMuted}">
     <circle cx="${nameStartX + 4}" cy="${metaY + 22}" r="3.5" fill="${t.accent}"/>
-    <text x="${nameStartX + 14}" y="${metaY + 26}">${esc(data.user.location || CONFIG.location)}</text>
-    <text x="${nameStartX + 110}" y="${metaY + 26}" fill="${t.textDim}">·</text>
-    <text x="${nameStartX + 124}" y="${metaY + 26}">${fmtNum(data.stats.repos)} public repos</text>
-    <text x="${nameStartX + 254}" y="${metaY + 26}" fill="${t.textDim}">·</text>
-    <text x="${nameStartX + 268}" y="${metaY + 26}">${fmtNum(data.contributions.total)} contributions (1y)</text>
+    <text x="${nameStartX + 14}" y="${metaY + 26}">${esc(data.user.location || CONFIG.location)}<tspan fill="${t.textDim}">  ·  </tspan>${fmtNum(data.stats.repos)} public repos<tspan fill="${t.textDim}">  ·  </tspan>${fmtNum(data.contributions.total)} contributions (1y)</text>
   </g>
   ${totalNameW > 0 ? '' : ''}
 `;
@@ -290,7 +351,7 @@ function renderGitLog(t, mode) {
 
     rows += `
     <g font-family="${MONO}" font-size="12.5">
-      <rect x="${railX - sqSize / 2}" y="${y - sqSize / 2 - 4}" width="${sqSize}" height="${sqSize}" rx="2" fill="${nodeFill}" stroke="${nodeStroke}" stroke-width="1.2"/>
+      <rect x="${railX - sqSize / 2}" y="${y - sqSize / 2 - 4}" width="${sqSize}" height="${sqSize}" rx="2" fill="${nodeFill}" stroke="${nodeStroke}" stroke-width="1.2" class="${isHead ? 'pulse' : ''}"/>
       <text x="58" y="${y}" fill="${t.accent}" font-weight="600">${esc(e.hash)}</text>
       ${e.branch ? `<rect x="122" y="${y - 13}" width="102" height="19" rx="5" fill="${t.chipBg}" stroke="${t.borderStrong}" stroke-width="1"/><text x="173" y="${y}" fill="${t.accent}" font-size="10.5" font-weight="700" text-anchor="middle">${esc(e.branch)}</text>` : ''}
       <text x="${e.branch ? 236 : 128}" y="${y}" fill="${t.textMuted}" font-weight="700">${esc(e.type)}:</text>
@@ -327,7 +388,7 @@ function renderStack(t, mode) {
     tiles += `
     <g>
       <rect x="${x.toFixed(1)}" y="${y}" width="${tileW.toFixed(1)}" height="${tileH}" rx="10" fill="${t.cardAlt}" stroke="${t.borderStrong}" stroke-width="1"/>
-      <rect x="${(x + tileW / 2 - 15).toFixed(1)}" y="${y + 10}" width="30" height="24" rx="6" fill="${badgeFill}" stroke="${t.squares[lvl]}" stroke-width="1.4"/>
+      <rect x="${(x + tileW / 2 - 15).toFixed(1)}" y="${y + 10}" width="30" height="24" rx="6" fill="${badgeFill}" stroke="${t.squares[lvl]}" stroke-width="1.4" style="animation: wave 4s ease-in-out ${(idx * 0.16).toFixed(2)}s infinite;"/>
       <text x="${(x + tileW / 2).toFixed(1)}" y="${y + 26.5}" font-family="${MONO}" font-size="11" font-weight="700" fill="${t.squares[lvl]}" text-anchor="middle">${esc(item.short)}</text>
       <text x="${(x + tileW / 2).toFixed(1)}" y="${y + 50}" font-family="${SANS}" font-size="11" font-weight="600" fill="${t.text}" text-anchor="middle">${esc(item.label)}</text>
     </g>`;
@@ -370,7 +431,8 @@ function renderStats(t, mode, data) {
         const lvl = ratio < 0.25 ? 1 : ratio < 0.5 ? 2 : ratio < 0.78 ? 3 : 4;
         fill = t.squares[lvl];
       }
-      bars += `<rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${blockW}" height="${blockH}" rx="2.2" fill="${fill}" fill-opacity="${b < filled ? '1' : '0.45'}"/>`;
+      const anim = b < filled ? ` style="animation: scan 2.8s ease-in-out ${((idx * 0.25) + (b * 0.08)).toFixed(2)}s infinite;"` : '';
+      bars += `<rect x="${x.toFixed(1)}" y="${by.toFixed(1)}" width="${blockW}" height="${blockH}" rx="2.2" fill="${fill}" fill-opacity="${b < filled ? '1' : '0.45'}"${anim}/>`;
     }
 
     const valY = baseLineY - Math.max(filled, 0.5) * (blockH + blockGap) - 8;
@@ -429,7 +491,8 @@ function renderLanguages(t, mode, data) {
   for (let r = 0; r < 10; r++) {
     for (let c = 0; c < 10; c++) {
       const color = cells[r * 10 + c] || t.squares[0];
-      waffle += `<rect x="${(wx + c * (cSize + cGap)).toFixed(1)}" y="${(wy + r * (cSize + cGap)).toFixed(1)}" width="${cSize}" height="${cSize}" rx="2.2" fill="${color}"/>`;
+      const wDelay = ((r + c) * 0.1).toFixed(2);
+      waffle += `<rect x="${(wx + c * (cSize + cGap)).toFixed(1)}" y="${(wy + r * (cSize + cGap)).toFixed(1)}" width="${cSize}" height="${cSize}" rx="2.2" fill="${color}" style="animation: scan 4.2s ease-in-out ${wDelay}s infinite;"/>`;
     }
   }
 
@@ -501,7 +564,7 @@ function renderContributions(t, mode, data) {
         c.longestEnd &&
         d.date >= c.longestStart &&
         d.date <= c.longestEnd;
-      const stroke = inLongest ? ` stroke="${t.streakOutline}" stroke-width="1.35"` : '';
+      const stroke = inLongest ? ` stroke="${t.streakOutline}" stroke-width="1.35" class="streak"` : '';
       squares += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${cell}" height="${cell}" rx="2" fill="${t.squares[lvl]}"${stroke}/>`;
     }
   }
@@ -583,7 +646,7 @@ function renderProjects(t, mode, data) {
     cards += `
     <g>
       <rect x="${x.toFixed(1)}" y="${y}" width="${cardW.toFixed(1)}" height="${cardH}" rx="10" fill="${t.cardAlt}" stroke="${t.borderStrong}" stroke-width="1"/>
-      <rect x="${x.toFixed(1)}" y="${y + 14}" width="3" height="16" rx="1.5" fill="${t.accent}"/>
+      <rect x="${x.toFixed(1)}" y="${y + 14}" width="3" height="16" rx="1.5" fill="${t.accent}" style="animation: pulse 2.6s ease-in-out ${(idx * 0.45).toFixed(2)}s infinite;"/>
       <text x="${(x + 14).toFixed(1)}" y="${y + 25}" font-family="${MONO}" font-size="13" font-weight="700" fill="${t.text}">${esc(p.name)}</text>
       <text x="${(x + cardW - 14).toFixed(1)}" y="${y + 24}" font-family="${MONO}" font-size="10.5" fill="${t.textMuted}" text-anchor="end">★ ${fmtNum(p.stars)}</text>
       <text x="${(x + 14).toFixed(1)}" y="${y + 42}" font-family="${SANS}" font-size="11.2" fill="${t.textMuted}">${esc(descLines[0] || '')}</text>
@@ -625,7 +688,8 @@ function renderFooter(t, mode) {
   const sqCount = 34;
   for (let i = 0; i < sqCount; i++) {
     const lvl = i < 4 ? 1 : i < 10 ? 2 : i < 20 ? 3 : 4;
-    squares += `<rect x="${(sqStartX + i * 11.4).toFixed(1)}" y="${barY + 12}" width="8.2" height="8.2" rx="1.8" fill="${t.squares[lvl]}"/>`;
+    const fDelay = (i * 0.06).toFixed(2);
+    squares += `<rect x="${(sqStartX + i * 11.4).toFixed(1)}" y="${barY + 12}" width="8.2" height="8.2" rx="1.8" fill="${t.squares[lvl]}" style="animation: scan 2.2s ease-in-out ${fDelay}s infinite;"/>`;
   }
 
   const bar = `
@@ -633,7 +697,8 @@ function renderFooter(t, mode) {
     <rect x="${padX}" y="${barY}" width="${W - padX * 2}" height="32" rx="8" fill="${t.cardAlt}" stroke="${t.border}" stroke-width="1"/>
     <text x="${padX + 14}" y="${barY + 20}" fill="${t.accent}" font-weight="700">${esc(CONFIG.footerCommand)}</text>
     ${squares}
-    <text x="${W - padX - 14}" y="${barY + 20}" fill="${t.textMuted}" font-size="11" text-anchor="end">${esc(CONFIG.footerStatus)}</text>
+    <text x="${W - padX - 24}" y="${barY + 20}" fill="${t.textMuted}" font-size="11" text-anchor="end">${esc(CONFIG.footerStatus)}</text>
+    <rect x="${W - padX - 19}" y="${barY + 10}" width="6" height="12" rx="1" fill="${t.accent}" class="cursor"/>
   </g>`;
 
   return svgShell(W, H, t, mode, btns + bar);
