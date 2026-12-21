@@ -1,30 +1,30 @@
 {
-  "fetchedAt": "2026-12-20T13:47:33.284Z",
+  "fetchedAt": "2026-12-21T03:26:02.962Z",
   "user": {
     "login": "lil-godb369",
     "name": "lil_godb369",
     "avatar_url": "https://avatars.githubusercontent.com/u/255796750?v=4",
     "bio": "",
     "location": "Viet Nam",
-    "public_repos": 9,
+    "public_repos": 10,
     "followers": 0,
     "following": 1,
     "created_at": "2026-01-19T04:48:12Z"
   },
   "stats": {
-    "commits": 81,
-    "prs": 0,
+    "commits": 73,
+    "prs": 1,
     "issues": 0,
     "stars": 0,
     "forks": 0,
-    "repos": 9
+    "repos": 10
   },
   "languagesBytes": {
-    "Python": 1038121,
+    "HTML": 445748,
+    "JavaScript": 277538,
+    "TypeScript": 413282,
+    "Python": 1040280,
     "CSS": 318454,
-    "TypeScript": 399141,
-    "HTML": 222236,
-    "JavaScript": 241733,
     "Shell": 22882,
     "PLpgSQL": 18013,
     "Batchfile": 1764,
@@ -32,7 +32,7 @@
     "VBScript": 461
   },
   "contributions": {
-    "total": 81,
+    "total": 85,
     "days": [
       {
         "date": "2025-12-21",
@@ -1856,16 +1856,41 @@
       },
       {
         "date": "2026-12-20",
+        "count": 4,
+        "level": 2
+      },
+      {
+        "date": "2026-12-21",
         "count": 0,
         "level": 0
       }
     ],
-    "currentStreak": 0,
+    "currentStreak": 1,
     "longestStreak": 3,
     "longestStart": "2026-11-15",
     "longestEnd": "2026-11-17"
   },
   "repos": [
+    {
+      "name": "lil-godb369",
+      "description": "",
+      "language": "HTML",
+      "languages": {
+        "HTML": 223512,
+        "JavaScript": 35805,
+        "TypeScript": 14141,
+        "Python": 2159
+      },
+      "stars": 0,
+      "forks": 0,
+      "issues": 0,
+      "topics": [],
+      "url": "https://github.com/lil-godb369/lil-godb369",
+      "homepage": "",
+      "fork": false,
+      "created_at": "2026-12-20T14:19:10Z",
+      "pushed_at": "2026-12-20T14:44:22Z"
+    },
     {
       "name": "Website_Tefal",
       "description": "",
